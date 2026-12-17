@@ -9,6 +9,7 @@ ynh_app_setting_set_default --key=php_upload_max_filesize --value=100M
 ynh_app_setting_set_default --key=php_post_max_size --value=100M
 ynh_app_setting_set_default --key=php_max_file_uploads --value=100M
 ynh_app_setting_set_default --key=php_max_execution_time --value=600
+ynh_app_setting_set_default --key=php_memory_limit --value=512M
 
 #=================================================
 # STOP SYSTEMD SERVICE
@@ -61,8 +62,6 @@ chmod 600 "$install_dir/.env"
 # REAPPLY SYSTEM CONFIGURATIONS
 #=================================================
 ynh_script_progression "Upgrading system configurations related to $app..."
-
-$php_memory_limit=256M
 
 ynh_config_add_phpfpm
 
