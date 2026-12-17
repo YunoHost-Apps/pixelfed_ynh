@@ -67,9 +67,14 @@ ynh_config_add --template="cron" --destination="/etc/cron.d/$app"
 #=================================================
 # INSTALL COMPOSER DEPENDENCIES
 #=================================================
-ynh_script_progression "Installing composer dependencies..."
+ynh_script_progression "Installing composer dependencies and building assets..."
 
 ynh_composer_exec install --no-dev
+
+pushd "$install_dir"
+  npm ci
+  npm run build
+popd
 
 #=================================================
 # PATCH PERMISSIONS for v0.11.5 versions and higher
