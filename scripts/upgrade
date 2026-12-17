@@ -62,6 +62,8 @@ chmod 600 "$install_dir/.env"
 #=================================================
 ynh_script_progression "Upgrading system configurations related to $app..."
 
+$php_memory_limit=512MB
+
 ynh_config_add_phpfpm
 
 ynh_config_add_nginx
