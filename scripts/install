@@ -71,8 +71,6 @@ ynh_script_progression "Installing composer dependencies and building assets..."
 
 ynh_composer_exec install --no-dev
 
-ynh_nodejs_install
-
 pushd "$install_dir"
   npm ci
   npm run build
