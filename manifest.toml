@@ -68,3 +68,6 @@ ram.runtime = "100M"
 
     [resources.composer]
     version = "2.10.3"
+
+    [resources.nodejs]
+    version = "24"
