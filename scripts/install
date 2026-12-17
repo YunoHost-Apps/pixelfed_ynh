@@ -15,6 +15,7 @@ ynh_app_setting_set --key=php_upload_max_filesize --value=100M
 ynh_app_setting_set --key=php_post_max_size --value=100M
 ynh_app_setting_set --key=php_max_file_uploads --value=100M
 ynh_app_setting_set --key=php_max_execution_time --value=600
+ynh_app_setting_set_default --key=php_memory_limit --value=256M
 
 #=================================================
 # CONFIGURE REDIS DATABASE
@@ -45,7 +46,6 @@ chmod 600 "$install_dir/.env"
 #=================================================
 ynh_script_progression "Adding system configurations related to $app..."
 
-$php_memory_limit=256M
 ynh_config_add_phpfpm
 
 ynh_config_add_nginx
