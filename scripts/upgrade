@@ -91,8 +91,8 @@ ynh_composer_exec self-update --2
 ynh_composer_exec update
 
 pushd "$install_dir"
-  npm ci --loglevel=error
-  npm run build -- --loglevel=error
+  npm ci
+  npm run build
 popd
 
 #=================================================
