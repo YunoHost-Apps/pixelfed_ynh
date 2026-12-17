@@ -90,6 +90,11 @@ ynh_composer_exec self-update --2
 
 ynh_composer_exec update
 
+pushd "$install_dir"
+  npm ci
+  npm run build
+popd
+
 #=================================================
 # PATCH PERMISSIONS for v0.11.5 versions and higher
 #=================================================
