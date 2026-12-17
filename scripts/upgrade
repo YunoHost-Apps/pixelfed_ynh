@@ -90,6 +90,8 @@ ynh_composer_exec self-update --2
 
 ynh_composer_exec update
 
+ynh_nodejs_install
+
 pushd "$install_dir"
   npm ci
   npm run build
