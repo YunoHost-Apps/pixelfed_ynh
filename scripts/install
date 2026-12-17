@@ -72,8 +72,8 @@ ynh_script_progression "Installing composer dependencies and building assets..."
 ynh_composer_exec install --no-dev
 
 pushd "$install_dir"
-  npm ci --loglevel=error
-  npm run build -- --loglevel=error
+  npm ci
+  npm run build 
 popd
 
 #=================================================
