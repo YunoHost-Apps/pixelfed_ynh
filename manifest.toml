@@ -5,7 +5,7 @@ name = "Pixelfed"
 description.en = "Decentralized photo sharing social media platform"
 description.fr = "Plateforme de partage de photos décentralisée"
 
-version = "0.12.9~ynh3"
+version = "0.16.0-beta1~ynh1"
 
 maintainers = ["yalh76", "Lapineige"]
 
@@ -48,8 +48,8 @@ ram.runtime = "100M"
 
 [resources]
         [resources.sources.main]
-        url = "https://github.com/pixelfed/pixelfed/archive/1a49fb5873fb8db9f2f34e194e46e51362531d9d.zip"
-        sha256 = "2eaa5ac683f3712f4fb013f60dc5c06a68c3feb51859449861d8cc2a4939e028"
+        url = "https://github.com/pixelfed/pixelfed/archive/626f5804c741909cbb4dba0919dda62c00612fcd.zip"
+        sha256 = "b1b3f09d2a53c99ea93960a7c7f8b12f7aa8d780177de6ac8d4c77bc6ce3c9cb"
 
     [resources.system_user]
     allow_email = true
@@ -67,4 +67,7 @@ ram.runtime = "100M"
     type = "postgresql"
 
     [resources.composer]
-    version = "2.10.2"
+    version = "2.10.3"
+
+    [resources.nodejs]
+    version = "24"

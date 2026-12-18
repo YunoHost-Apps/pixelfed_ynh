@@ -86,6 +86,11 @@ ynh_composer_exec self-update --2
 
 ynh_composer_exec update
 
+pushd "$install_dir"
+  npm ci
+  npm run build
+popd
+
 #=================================================
 # PATCH PERMISSIONS for v0.11.5 versions and higher
 #=================================================
@@ -129,6 +134,7 @@ pushd "$install_dir"
 	$artisan horizon:purge
 	$artisan import:cities 2>/dev/null
 	$artisan instance:actor
+	$artisan optimize:clear
 	$artisan optimize
 popd
 
