@@ -4,11 +4,8 @@ source _common.sh
 source /usr/share/yunohost/helpers
 
 timezone=$(timedatectl show --value --property=Timezone)
-ynh_app_setting_set_default --key=language --value="fr"
-ynh_app_setting_set_default --key=php_upload_max_filesize --value=100M
-ynh_app_setting_set_default --key=php_post_max_size --value=100M
-ynh_app_setting_set_default --key=php_max_file_uploads --value=100M
-ynh_app_setting_set_default --key=php_max_execution_time --value=600
+ynh_app_setting_set --key=php_max_file_uploads --value=20
+ynh_app_setting_set_default --key=php_memory_limit --value=256M
 
 #=================================================
 # STOP SYSTEMD SERVICE
@@ -89,6 +86,11 @@ ynh_composer_exec remove intervention/image-driver-vips
 ynh_composer_exec self-update --2
 
 ynh_composer_exec update
+
+pushd "$install_dir"
+  npm ci --loglevel=error
+  npm run build --loglevel=error
+popd
 
 #=================================================
 # PATCH PERMISSIONS for v0.11.5 versions and higher
