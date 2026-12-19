@@ -20,6 +20,7 @@ Decentralized photo sharing social media platform
 
 
 ## Screenshots
+![Screenshot of Pixelfed](./doc/screenshots/IMG_3569.jpeg)
 ![Screenshot of Pixelfed](./doc/screenshots/screenshot.png)
 
 ## 📦 Developer info
