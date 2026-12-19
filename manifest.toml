@@ -48,8 +48,8 @@ ram.runtime = "100M"
 
 [resources]
         [resources.sources.main]
-        url = "https://github.com/pixelfed/pixelfed/archive/626f5804c741909cbb4dba0919dda62c00612fcd.zip"
-        sha256 = "b1b3f09d2a53c99ea93960a7c7f8b12f7aa8d780177de6ac8d4c77bc6ce3c9cb"
+        url = "https://github.com/pixelfed/pixelfed/archive/a4627f7ca7b115e73aa8d341d2eb055ae93baa73.zip"
+        sha256 = "36f826eed8bf122b3cbe05f9f768fe90c19d0204bd7979ccec1a93628d3278ea"
 
     [resources.system_user]
     allow_email = true
