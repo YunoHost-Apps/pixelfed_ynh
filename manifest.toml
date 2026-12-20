@@ -5,7 +5,7 @@ name = "Pixelfed"
 description.en = "Decentralized photo sharing social media platform"
 description.fr = "Plateforme de partage de photos décentralisée"
 
-version = "0.16.0-beta.1~ynh2"
+version = "0.16.0-beta.1~ynh9"
 
 maintainers = ["yalh76", "Lapineige"]
 
@@ -27,9 +27,9 @@ multi_instance = true
 ldap = false
 sso = false
 
-disk = "500M"
+disk = "1G"
 ram.build = "1000M"
-ram.runtime = "100M"
+ram.runtime = "256M"
 
 [install]
     [install.domain]
@@ -61,10 +61,10 @@ ram.runtime = "100M"
     main.url = "/"
 
     [resources.apt]
-    packages = "postgresql, libgd3, jpegoptim, optipng, pngquant, ffmpeg, imagemagick, php8.5-redis, php8.5-bcmath, php8.5-cli, php8.5-ctype, php8.5-curl, php8.5-exif, php8.5-gd, php8.5-iconv, php8.5-intl, php8.5-mbstring, php8.5-tokenizer, php8.5-xml, php8.5-zip, php8.5-pdo, php8.5-pgsql, php8.5-fileinfo, php8.5-imagick, redis-server"
+    packages = "mysql, libgd3, jpegoptim, optipng, pngquant, ffmpeg, imagemagick, php8.5-redis, php8.5-bcmath, php8.5-cli, php8.5-ctype, php8.5-curl, php8.5-exif, php8.5-gd, php8.5-iconv, php8.5-intl, php8.5-mbstring, php8.5-tokenizer, php8.5-xml, php8.5-zip, php8.5-pdo, php8.5-pgsql, php8.5-fileinfo, php8.5-imagick, redis-server"
 
     [resources.database]
-    type = "postgresql"
+    type = "mysql"
 
     [resources.composer]
     version = "2.10.3"
