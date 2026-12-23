@@ -5,7 +5,7 @@ name = "Pixelfed"
 description.en = "Decentralized photo sharing social media platform"
 description.fr = "Plateforme de partage de photos décentralisée"
 
-version = "0.16.0-beta.1~ynh2"
+version = "0.16.0-beta.1~ynh3"
 
 maintainers = ["yalh76", "Lapineige"]
 
