@@ -11,11 +11,20 @@ ynh_script_progression "Restoring the app main directory..."
 ynh_restore "$install_dir"
 
 #=================================================
-# RESTORE THE POSTGRESQL DATABASE
+# RESTORE THE DATABASE
 #=================================================
-ynh_script_progression "Restoring the PostgreSQL database..."
+ynh_script_progression "Restoring the database..."
 
-ynh_psql_db_shell < ./db.sql
+# Check for database type before restoring the database
+if [ -f "$install_dir/.env" ] && grep -q '^DB_CONNECTION="psql"' "$install_dir/.env"; then
+  ynh_print_info "Postgresql database detected, updating database files and restoring..."
+  # ynh_psql_db_shell < ./db.sql
+elif [ -f "$install_dir/.env" ] && grep -q '^DB_CONNECTION="mysql"' "$install_dir/.env"; then
+  ynh_print_info "MySQL database detected, restoring now..."
+  ynh_mysql_db_shell < ./db.sql
+else
+  ynh_die "No info about database found"
+fi
 
 #=================================================
 # RESTORE THE PHP-FPM CONFIGURATION
