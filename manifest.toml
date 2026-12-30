@@ -5,7 +5,7 @@ name = "Pixelfed"
 description.en = "Decentralized photo sharing social media platform"
 description.fr = "Plateforme de partage de photos décentralisée"
 
-version = "0.16.0-beta.1~ynh4"
+version = "0.16.0-beta.2~ynh1"
 
 maintainers = ["yalh76", "Lapineige"]
 
@@ -48,8 +48,8 @@ ram.runtime = "100M"
 
 [resources]
         [resources.sources.main]
-        url = "https://github.com/pixelfed/pixelfed/archive/250b42d7a3453d2716b643139cc299c02230f738.zip"
-        sha256 = "a80508e61b0bd7faf2f8649b1ad4b4ed5ca1f8bb263fd66f0b62dd901f2255fe"
+        url = "https://github.com/pixelfed/pixelfed/archive/8bd84c43bf3de11b11d7dbad3d2012d4cf5c60c2.zip"
+        sha256 = "1ea1f520cba36ec63f482bb5ee625f5a4bcccf26dcbe0f350264e13b7b232c01"
 
     [resources.system_user]
     allow_email = true
