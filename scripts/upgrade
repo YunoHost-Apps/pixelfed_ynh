@@ -50,7 +50,7 @@ fi
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir" --keep=".env"
+ynh_setup_source --dest_dir="$install_dir" --keep=".env storage/oauth-*.key storage/app/public storage/app/c2pa" --full-replace
 
 chmod 600 "$install_dir/.env"
 
@@ -134,6 +134,12 @@ pushd "$install_dir"
 	$artisan migrate --force
 	$artisan horizon:purge
 	$artisan import:cities 2>/dev/null
+	$artisan announcements:sync
+	$artisan dm:backfill-link-previews
+	$artisan media:gifs
+	$artisan media:remote-posters
+	$artisan groups:photos-webp
+	$artisan admin:recount-posts
 	$artisan instance:actor
 	$artisan optimize:clear
 	$artisan optimize
