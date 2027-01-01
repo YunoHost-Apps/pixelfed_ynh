@@ -50,7 +50,7 @@ fi
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir" --keep=".env storage/oauth-*.key storage/app/public storage/app/c2pa" --full-replace=1
+ynh_setup_source --dest_dir="$install_dir" --keep=".env storage/oauth-*.key storage/app/public storage/app/c2pa" --full_replace=1
 
 chmod 600 "$install_dir/.env"
 
