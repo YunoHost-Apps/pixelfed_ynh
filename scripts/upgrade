@@ -50,7 +50,7 @@ fi
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir" --keep=".env"
+ynh_setup_source --dest_dir="$install_dir" --keep=".env storage/oauth-private.key storage/oauth-public.key storage/app/public storage/app/c2pa" --full_replace=1
 
 chmod 600 "$install_dir/.env"
 
@@ -138,6 +138,7 @@ pushd "$install_dir"
 	$artisan optimize:clear
 	$artisan optimize
 popd
+ynh_print_info "Please check https://docs.pixelfed.org/operate/updating for additional optional commands to run after an update"
 
 # patch the database to fix a bug which prevent to upload images
 # see: https://github.com/pixelfed/pixelfed/issues/5217
